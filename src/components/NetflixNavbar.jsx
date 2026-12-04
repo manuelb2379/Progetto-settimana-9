@@ -8,6 +8,13 @@ class NetflixNavbar extends Component {
     searchText: "", // testo scritto nella barra di ricerca
   };
 
+  /* quando la ricerca cambia da fuori, per esempio da una ricerca recente, il campo si aggiorna */
+  componentDidUpdate(prevProps) {
+    if (prevProps.query !== this.props.query) {
+      this.setState({ searchText: this.props.query });
+    }
+  }
+  
   /* con invio manda ad app il testo cercato, vuoto riporta alla home */
   handleSubmit = (e) => {
     e.preventDefault(); // blocca il ricaricamento della pagina
@@ -28,6 +35,12 @@ class NetflixNavbar extends Component {
     if (text === "") this.props.onSearch(""); // nessuna richiesta mentre si scrive, solo quando si svuota
   };
 
+  showMyList = (e) => {
+    e.preventDefault();
+    this.setState({ searchText: "" });
+    this.props.onShowMyList();
+  };
+
   render() {
     return (
       <Navbar expand="lg" data-bs-theme="dark" className="netflix-navbar">
@@ -40,7 +53,10 @@ class NetflixNavbar extends Component {
           {/* bottone hamburger su mobile */}
           <Navbar.Collapse id="main-menu">
             {/* link finti */}
-            <Nav className="me-auto fw-bold" activeKey="tv-shows">
+            <Nav
+              className="me-auto fw-bold"
+              activeKey={this.props.showMyList ? "my-list" : "tv-shows"}
+            >
               <Nav.Link href="#" eventKey="home" onClick={this.goHome}>
                 Home
               </Nav.Link>
@@ -53,7 +69,7 @@ class NetflixNavbar extends Component {
               <Nav.Link href="#" eventKey="recently-added">
                 Recently Added
               </Nav.Link>
-              <Nav.Link href="#" eventKey="my-list">
+              <Nav.Link href="#" eventKey="my-list" onClick={this.showMyList}>
                 My List
               </Nav.Link>
             </Nav>

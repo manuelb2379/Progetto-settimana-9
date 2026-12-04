@@ -2,7 +2,10 @@
 body {
   background-color: #141414;
   color: #fff;
-  overflow-x: hidden; /* i poster ingranditi non creano la barra orizzontale */
+}
+
+main {
+  overflow-x: hidden;
 }
 
 /* navbar */
@@ -69,7 +72,6 @@ body {
   display: block;
   width: 100%;
 }
-
 
 .poster-empty {
   display: flex;
@@ -142,18 +144,30 @@ body {
   width: 180px;
 }
 
-@media (max-width: 991.98px) {
-  .movie-modal {
-    max-width: 92%;
-    margin: 1.5rem auto;
-  }
-
-  .movie-modal .modal-body {
-    font-size: 0.9rem;
-  }
+.recent-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #808080;
+  border-radius: 1rem;
 }
 
-/* telefono: poster piccolo e centrato sopra le recensioni */
+.recent-chip button {
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  background: none;
+  color: #ccc;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.recent-chip button:hover {
+  color: #fff;
+}
+
+.recent-chip .recent-remove {
+  padding-left: 0;
+}
+/* telefono e tablet: modale più larga di quella normale di bootstrap */
 @media (max-width: 767.98px) {
   .modal-poster {
     width: 180px;

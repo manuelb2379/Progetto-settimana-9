@@ -6,7 +6,6 @@ import { COMMENTS_URL, authHeaders } from "../config";
 class ReviewForm extends Component {
   state = {
     comment: "", // testo della recensione
-    rate: "5", // voto scelto nella select
     isSending: false, // true mentre aspettiamo la risposta della post
     error: "",
     rate: 0,
@@ -50,7 +49,7 @@ class ReviewForm extends Component {
         },
         body: JSON.stringify({
           comment: this.state.comment,
-          rate: this.state.rate, // il value della select è una stringa
+          rate: this.state.rate,
           elementId: this.props.imdbID,
         }),
       });

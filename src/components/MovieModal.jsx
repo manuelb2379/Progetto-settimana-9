@@ -1,85 +1,43 @@
-import { Component } from "react";
-import { Alert, Col, Modal, Row, Spinner } from "react-bootstrap";
-import { COMMENTS_URL, authHeaders } from "../config";
-import ReviewList from "./ReviewList";
-import ReviewForm from "./ReviewForm";
-import RatingSummary from "./RatingSummary";
+import { Component } from 'react'
+import { Col, Modal, Row, Spinner } from 'react-bootstrap'
+import { checkOmdb, omdbUrl } from '../config'
+import MovieReviews from './MovieReviews'
 
-/* modale del film che poster, titolo e recensioni */
+/* modale del film con titolo, cuore dei preferiti, poster e trama */
 class MovieModal extends Component {
   state = {
-    reviews: [],
-    isLoading: true,
-    error: "",
-    deleteError: "",
-    pendingDeleteId: null,
-  };
-
-  /* appena si apre la modale */
-  componentDidMount() {
-    this.loadReviews();
+    plot: null, // null mentre carica, poi il testo della trama
   }
 
-  /* prende le recensioni dall'API del film */
-  loadReviews = async () => {
-    this.setState({ isLoading: true, error: "" });
+  /* appena si apre la modale chiede la trama */
+  componentDidMount() {
+    this.loadPlot()
+  }
+
+  /* chiede a omdb i dettagli del film con il suo id, ci serve solo la trama */
+  loadPlot = async () => {
     try {
-      const response = await fetch(COMMENTS_URL + this.props.movie.imdbID, {
-        headers: authHeaders(),
-      });
-      if (response.status === 401)
-        throw new Error("Toker non valido o scaduto");
-      if (!response.ok)
-        throw new Error("Errore nel caricamento delle recensioni");
-      const data = await response.json();
-      this.setState({ reviews: data, isLoading: false });
-    } catch (err) {
-      this.setState({ error: err.massage, isLoading: false });
+      const response = await fetch(omdbUrl({ i: this.props.movie.imdbID }))
+      if (!response.ok) throw new Error()
+      const data = checkOmdb(await response.json())
+      if (data.Plot === 'N/A') throw new Error() // omdb non ha la trama di questo film
+      this.setState({ plot: data.Plot })
+    } catch {
+      this.setState({ plot: 'Descrizione non disponibile al momento' })
     }
-  };
-
-  /* aggiunta recensione in fondo */
-  addReview = (newReview) => {
-    this.setState({ reviews: [...this.state.reviews, newReview] });
-  };
-
-  /* elimina la recensione con questo id dopo la conferma */
-  /* apre il messaggio rosso sotto la recensione scelta */
-  askDelete = (reviewId) => {
-    this.setState({ pendingDeleteId: reviewId, deleteError: "" });
-  };
-
-  /* chiude il messaggio senza eliminare */
-  cancelDelete = () => {
-    this.setState({ pendingDeleteId: null });
-  };
-
-  /* elimina la recensione dopo il click su conferma */
-  deleteReview = async (reviewId) => {
-    this.setState({ deleteError: "" });
-    try {
-      const response = await fetch(COMMENTS_URL + reviewId, {
-        method: "DELETE",
-        headers: authHeaders(),
-      });
-      if (response.status === 401)
-        throw new Error(
-          "Puoi eliminare solo le tue recensioni, oppure il token è scaduto",
-        );
-      if (!response.ok)
-        throw new Error("Errore durante la cancellazione della recensione");
-      this.setState({
-        reviews: this.state.reviews.filter((r) => r._id !== reviewId), // toglie solo quella eliminata
-        pendingDeleteId: null,
-      });
-    } catch (err) {
-      this.setState({ deleteError: err.message, pendingDeleteId: null });
-    }
-  };
+  }
 
   render() {
-    const { movie } = this.props;
-    const { reviews, isLoading, error, deleteError } = this.state;
+    const { movie, isFavorite } = this.props
+    const { plot } = this.state
+
+    let heartIcon = 'bi bi-heart' // cuore vuoto
+    let heartLabel = 'Aggiungi ai preferiti'
+    if (isFavorite) {
+      heartIcon = 'bi bi-heart-fill text-danger' // cuore pieno rosso
+      heartLabel = 'Togli dai preferiti'
+    }
+
     return (
       <Modal
         show={true} // sempre aperta, postercard la crea solo quando serve
@@ -90,23 +48,24 @@ class MovieModal extends Component {
         dialogClassName="movie-modal"
         data-bs-theme="dark"
       >
+        {/* titolo, anno e cuore dei preferiti */}
         <Modal.Header closeButton>
-          <Modal.Title>
-            {movie.Title}{" "}
+          <Modal.Title className="d-flex align-items-center flex-wrap gap-2">
+            {movie.Title}
             <span className="fs-6 text-secondary">({movie.Year})</span>
+            <button type="button" className="favorite-btn" onClick={this.props.onToggleFavorite} aria-label={heartLabel}>
+              <i className={heartIcon} />
+            </button>
           </Modal.Title>
         </Modal.Header>
+
         <Modal.Body>
           <Row className="g-4">
             {/* poster del film */}
-              <Col md={4}>
+            <Col md={4}>
               <div className="modal-poster">
                 {this.props.hasPoster ? (
-                  <img
-                    src={movie.Poster}
-                    alt={movie.Title}
-                    className="img-fluid rounded"
-                  />
+                  <img src={movie.Poster} alt={movie.Title} className="img-fluid rounded" />
                 ) : (
                   <div className="poster-empty rounded">
                     <small>🚧 Copertina non disponibile</small>
@@ -115,40 +74,24 @@ class MovieModal extends Component {
               </div>
             </Col>
 
-            {/* recensioni e form */}
-             <Col md={8}>
-              <h6>Recensioni</h6>
-
-              {isLoading && (
-                <div className="text-center my-3">
-                  <Spinner animation="border" variant="danger" />
+            {/* trama e recensioni */}
+            <Col md={8}>
+              <h6>Trama</h6>
+              {plot === null ? (
+                <div className="mb-3">
+                  <Spinner animation="border" size="sm" variant="danger" />
                 </div>
+              ) : (
+                <p className="text-secondary">{plot}</p>
               )}
 
-              {error && <Alert variant="danger">{error}</Alert>}
-
-              {deleteError && <Alert variant="warning">{deleteError}</Alert>}
-
-              {!isLoading && !error && (
-                <>
-                  <RatingSummary reviews={reviews} />
-                  <ReviewList
-                    reviews={reviews}
-                    pendingDeleteId={this.state.pendingDeleteId}
-                    onAskDelete={this.askDelete}
-                    onConfirmDelete={this.deleteReview}
-                    onCancelDelete={this.cancelDelete}
-                  />
-                </>
-              )}
-
-              <ReviewForm imdbID={movie.imdbID} onAdd={this.addReview} />
+              <MovieReviews imdbID={movie.imdbID} />
             </Col>
           </Row>
         </Modal.Body>
       </Modal>
-    );
+    )
   }
 }
 
-export default MovieModal;
+export default MovieModal
