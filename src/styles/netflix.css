@@ -1,0 +1,92 @@
+/* base della pagina */
+body {
+  background-color: #141414;
+  color: #fff;
+  overflow-x: hidden; /* i poster ingranditi non creano la barra orizzontale */
+}
+
+/* navbar */
+.netflix-navbar {
+  background-color: #221f1f;
+}
+
+.netflix-logo {
+  height: 28px;
+}
+
+/* intestazione con i generi */
+.genres-toggle {
+  border-radius: 0;
+  background-color: #000;
+  border-color: #808080;
+}
+
+/* poster dei film */
+.poster-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.poster-card:hover,
+.poster-card:focus-visible {
+  transform: scale(1.2);
+  z-index: 2; /* il poster ingrandito passa sopra ai vicini */
+}
+
+.poster-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.poster-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  padding: 1rem;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+}
+
+/* footer */
+.netflix-footer {
+  color: #808080;
+  font-size: 0.9rem;
+}
+
+.footer-link,
+.footer-link:hover {
+  color: #808080;
+  text-decoration: none;
+}
+
+.service-code {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #808080;
+  border-radius: 0;
+  background: none;
+  color: #808080;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.service-code:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* chi ha chiesto meno animazioni non vede l'ingrandimento animato */
+@media (prefers-reduced-motion: reduce) {
+  .poster-card,
+  .service-code {
+    transition: none;
+  }
+}

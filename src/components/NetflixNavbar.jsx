@@ -1,0 +1,77 @@
+import { Component } from "react";
+import { Container, Form, Nav, Navbar } from "react-bootstrap";
+import logo from "../assets/netflix-logo.png";
+
+/* barra in alto: tutto finto tranne la ricerca per titolo */
+class NetflixNavbar extends Component {
+  state = {
+    searchText: "", // testo scritto nella barra di ricerca
+  };
+
+  /* con invio manda ad app il testo cercato, vuoto riporta alla home */
+  handleSubmit = (e) => {
+    e.preventDefault(); // blocca il ricaricamento della pagina
+    this.props.onSearch(this.state.searchText.trim());
+  };
+
+  /* logo e home: svuota il campo e riporta alle saghe */
+  goHome = (e) => {
+    e.preventDefault(); // il link non salta in cima alla pagina con il #
+    this.setState({ searchText: "" });
+    this.props.onSearch("");
+  };
+
+  /* aggiorna il testo, se il campo resta vuoto torna subito alla home */
+  handleChange = (e) => {
+    const text = e.target.value;
+    this.setState({ searchText: text });
+    if (text === "") this.props.onSearch(""); // nessuna richiesta mentre si scrive, solo quando si svuota
+  };
+
+  render() {
+    return (
+      <Navbar expand="lg" data-bs-theme="dark" className="netflix-navbar">
+        <Container fluid className="px-4">
+          {/* logo */}
+          <Navbar.Brand href="#" onClick={this.goHome}>
+            <img src={logo} alt="Netflix" className="netflix-logo" />
+          </Navbar.Brand>
+          <Navbar.Toggle aria-controls="main-menu" />{" "}
+          {/* bottone hamburger su mobile */}
+          <Navbar.Collapse id="main-menu">
+            {/* link finti */}
+            <Nav className="me-auto fw-bold">
+              <Nav.Link href="#" onClick={this.goHome}>
+                Home
+              </Nav.Link>
+              <Nav.Link href="#" active>
+                TV Shows
+              </Nav.Link>
+              <Nav.Link href="#">Movies</Nav.Link>
+              <Nav.Link href="#">Recently Added</Nav.Link>
+              <Nav.Link href="#">My List</Nav.Link>
+            </Nav>
+
+            {/* ricerca funzionante e icone finte */}
+            <div className="d-flex align-items-center gap-3 text-light">
+              <Form onSubmit={this.handleSubmit}>
+                <Form.Control
+                  type="search"
+                  size="sm"
+                  placeholder="Cerca e premi Invio"
+                  value={this.state.searchText}
+                  onChange={this.handleChange}
+                />
+              </Form>
+              <span className="small">KIDS</span>
+              <i className="bi bi-bell-fill" />
+              <i className="bi bi-person-fill fs-5" />
+            </div>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
+    );
+  }
+}
+
+export default NetflixNavbar;
