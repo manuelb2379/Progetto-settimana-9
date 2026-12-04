@@ -40,16 +40,22 @@ class NetflixNavbar extends Component {
           {/* bottone hamburger su mobile */}
           <Navbar.Collapse id="main-menu">
             {/* link finti */}
-            <Nav className="me-auto fw-bold">
-              <Nav.Link href="#" onClick={this.goHome}>
+            <Nav className="me-auto fw-bold" activeKey="tv-shows">
+              <Nav.Link href="#" eventKey="home" onClick={this.goHome}>
                 Home
               </Nav.Link>
-              <Nav.Link href="#" active>
+              <Nav.Link href="#" eventKey="tv-shows">
                 TV Shows
               </Nav.Link>
-              <Nav.Link href="#">Movies</Nav.Link>
-              <Nav.Link href="#">Recently Added</Nav.Link>
-              <Nav.Link href="#">My List</Nav.Link>
+              <Nav.Link href="#" eventKey="movies">
+                Movies
+              </Nav.Link>
+              <Nav.Link href="#" eventKey="recently-added">
+                Recently Added
+              </Nav.Link>
+              <Nav.Link href="#" eventKey="my-list">
+                My List
+              </Nav.Link>
             </Nav>
 
             {/* ricerca funzionante e icone finte */}

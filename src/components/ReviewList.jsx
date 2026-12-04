@@ -1,13 +1,22 @@
 import { Button, ListGroup } from "react-bootstrap";
 
-/* recensioni ricevute da modale */
+/* cinque stelle piene o vuote in base al voto */
+const renderStars = (rate) => {
+  const stars = [];
+  for (let n = 1; n <= 5; n++) {
+    if (n <= rate) {
+      stars.push(<i key={n} className="bi bi-star-fill text-warning" />); // stella piena
+    } else {
+      stars.push(<i key={n} className="bi bi-star text-secondary" />); // stella vuota
+    }
+  }
+  return stars;
+};
+
+/* elenco delle recensioni, con la conferma di eliminazione sotto quella scelta */
 const ReviewList = (props) => {
   if (props.reviews.length === 0) {
-    return (
-      <p className="text-secondary">
-        Nessuna recensione presente per questo film.
-      </p>
-    );
+    return <p className="text-secondary">Nessuna recensione per questo film</p>;
   }
 
   return (
@@ -16,29 +25,41 @@ const ReviewList = (props) => {
         <ListGroup.Item key={r._id}>
           <div className="d-flex justify-content-between">
             <span>{r.comment}</span>
-            <span className="text-nowrap ms-2">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <i
-                  key={n}
-                  className={
-                    n <= r.rate
-                      ? "bi bi-star-fill text-warning"
-                      : "bi bi-star text-secondary"
-                  }
-                />
-              ))}
-            </span>
+            <span className="text-nowrap ms-2">{renderStars(r.rate)}</span>
           </div>
           <div className="d-flex justify-content-between align-items-center mt-1">
             <small className="text-secondary">{r.author}</small>
             <Button
               variant="outline-danger"
               size="sm"
-              onClick={() => props.onDelete(r._id)}
+              onClick={() => props.onAskDelete(r._id)}
             >
               <i className="bi bi-trash" /> Elimina
             </Button>
           </div>
+
+          {/* messaggio di conferma solo sotto la recensione scelta */}
+          {props.pendingDeleteId === r._id && (
+            <div className="bg-danger text-white rounded p-2 mt-2 d-flex justify-content-between align-items-center">
+              <span>Vuoi eliminare questa recensione?</span>
+              <div className="d-flex gap-2">
+                <Button
+                  variant="light"
+                  size="sm"
+                  onClick={() => props.onConfirmDelete(r._id)}
+                >
+                  Conferma
+                </Button>
+                <Button
+                  variant="outline-light"
+                  size="sm"
+                  onClick={props.onCancelDelete}
+                >
+                  Annulla
+                </Button>
+              </div>
+            </div>
+          )}
         </ListGroup.Item>
       ))}
     </ListGroup>

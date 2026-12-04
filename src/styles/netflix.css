@@ -11,7 +11,7 @@ body {
 }
 
 .netflix-logo {
-  height: 28px;
+  height: 50px;
 }
 
 /* intestazione con i generi */
@@ -25,36 +25,68 @@ body {
 .poster-card {
   display: block;
   width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
+  height: 100%;
   position: relative;
+  cursor: pointer;
   transition: transform 0.3s ease;
 }
 
-.poster-card:hover,
-.poster-card:focus-visible {
+.poster-card:hover {
   transform: scale(1.2);
   z-index: 2; /* il poster ingrandito passa sopra ai vicini */
+}
+
+/* bottone rotondo del cuore, uguale su card e modale */
+.favorite-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* sulla card sta in alto a destra e compare solo all'hover */
+.poster-card .favorite-btn {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.poster-card:hover .favorite-btn {
+  opacity: 1;
 }
 
 .poster-img {
   display: block;
   width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
 }
+
 
 .poster-empty {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 2 / 3;
+  gap: 0.75rem;
+  height: 100%;
+  min-height: 250px;
   padding: 1rem;
-  background-color: #333;
+  background-color: #4d4d4d;
   color: #fff;
   text-align: center;
+}
+
+.poster-empty small {
+  color: #ccc;
 }
 
 /* footer */
@@ -75,12 +107,58 @@ body {
   border-radius: 0;
   background: none;
   color: #808080;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
 
 .service-code:hover {
   color: #fff;
   border-color: #fff;
+}
+
+/* stelle cliccabili del form */
+.star-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ccc;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* barre della media */
+.rating-bar {
+  height: 0.6rem;
+}
+
+.rating-count {
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.modal-poster {
+  width: 180px;
+}
+
+@media (max-width: 991.98px) {
+  .movie-modal {
+    max-width: 92%;
+    margin: 1.5rem auto;
+  }
+
+  .movie-modal .modal-body {
+    font-size: 0.9rem;
+  }
+}
+
+/* telefono: poster piccolo e centrato sopra le recensioni */
+@media (max-width: 767.98px) {
+  .modal-poster {
+    width: 180px;
+    margin: 0 auto;
+  }
 }
 
 /* chi ha chiesto meno animazioni non vede l'ingrandimento animato */
