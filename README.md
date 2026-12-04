@@ -76,31 +76,38 @@ Legenda: ✅ fatto · ❌ non fatto
  
 ## Struttura del progetto
  
-    .env                        → key di OMDb e token di striveschool (non caricato su GitHub)
-    index.html
+    public/
     src/
-    ├── main.jsx                → avvio dell'app e import di Bootstrap, icone e CSS
-    ├── App.jsx                 → stato principale: ricerca, My List, preferiti, ricerche recenti
-    ├── config.js               → url, key e token letti dal .env, funzioni per OMDb
-    ├── gallery.js              → le saghe della home (titolo e testo da cercare)
     ├── assets/
-    │   └── netflix-logo.png
+    │   └── netflix-logo.png      → logo della navbar
+    ├── components/
+    │   ├── MovieModal.jsx        → modale con titolo, cuore, poster e trama
+    │   ├── MovieReviews.jsx      → caricamento, aggiunta ed eliminazione delle recensioni
+    │   ├── MyListRow.jsx         → film preferiti
+    │   ├── NetflixFooter.jsx     → footer con link e Service Code
+    │   ├── NetflixNavbar.jsx     → navbar con la ricerca funzionante
+    │   ├── PageHeader.jsx        → "TV Shows", menu Genres e icone griglia
+    │   ├── PosterCard.jsx        → card del film con il cuore, apre la modale
+    │   ├── RatingSummary.jsx     → media dei voti e barre
+    │   ├── RecentSearches.jsx    → ultime 3 ricerche con la X
+    │   ├── ReviewForm.jsx        → form con le stelle cliccabili
+    │   ├── ReviewList.jsx        → lista delle recensioni con stelle e conferma di eliminazione
+    │   ├── SagaRow.jsx           → una galleria della home (6 film)
+    │   └── SearchRow.jsx         → risultati della ricerca con "Mostra altri"
     ├── styles/
-    │   └── netflix.css
-    └── components/
-        ├── NetflixNavbar.jsx   → navbar con la ricerca funzionante
-        ├── PageHeader.jsx      → "TV Shows", menu Genres e icone griglia
-        ├── RecentSearches.jsx  → ultime 3 ricerche con la X
-        ├── SagaRow.jsx         → una galleria della home (6 film)
-        ├── SearchRow.jsx       → risultati della ricerca con "Mostra altri"
-        ├── MyListRow.jsx       → film preferiti
-        ├── PosterCard.jsx      → card del film con il cuore, apre la modale
-        ├── MovieModal.jsx      → modale con titolo, cuore, poster e trama
-        ├── MovieReviews.jsx    → caricamento, aggiunta ed eliminazione delle recensioni
-        ├── RatingSummary.jsx   → media dei voti e barre
-        ├── ReviewList.jsx      → lista delle recensioni con stelle e conferma di eliminazione
-        ├── ReviewForm.jsx      → form con le stelle cliccabili
-        └── NetflixFooter.jsx   → footer con link e Service Code
+    │   └── netflix.css           → stile del progetto
+    ├── App.jsx                   → stato principale: ricerca, My List, preferiti, ricerche recenti
+    ├── config.js                 → url, key e token letti dal .env, funzioni per OMDb
+    ├── gallery.js                → le saghe della home (titolo e testo da cercare)
+    └── main.jsx                  → avvio dell'app e import di Bootstrap, icone e CSS
+    .env                          → key di OMDb e token di striveschool (non caricato su GitHub)
+    .gitignore
+    .oxlintrc.json
+    index.html
+    package-lock.json
+    package.json
+    README.md
+    vite.config.js
  
 - **App.jsx**: decide cosa mostrare (saghe, risultati o preferiti) e tiene le liste salvate in `localStorage`.
   Passa ai componenti figli i dati e le funzioni per modificarli.
